@@ -7,53 +7,25 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+## Laravel Divvy E-Bike Trips Project
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Divvy is an e-bike company in Chicago, and they make their bike rental trip info available for public download. This data includes information such as which station the bike was rented from, the trip length, which station the bike was returned to, etc. I decided to make a fun project within Laravel to determine the following:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+ - Top 10 most arrived at stations
+ - Top 10 most departed stations
+ - Top 10 stations where a bike was rented, and returned to another station
+ - The two stations which have the most rentals and returns between each other (with count)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The included .zip file within the /database/seeders/csv directory is Q3 data from 2019, and will seed ~1.6 million records into the `trips` table once unpacked. If you'd like to download other data please visit the [Divvy trips s3 bucket download page](https://divvy-tripdata.s3.amazonaws.com/index.html). Just note that the headers for CSV you download **MUST** match what is included within the .zip file for the database seeders to function out of the box.
 
-## Learning Laravel
+You may host this locally with artisan and MySQL, but it was developed with [Laravel Sail](https://laravel.com/docs/11.x/sail) using Docker. If you'd like to host it with the included container tools, just be sure you can use Sail and Docker tools (compose, desktop, etc.) locally.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Hosting Locally With Sail
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+I recommend adding the following to your `.zshrc` file to be able to simply use `sail` in your terminal: `alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'`
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `sail up`
+- `sail npm install`
+    - You may need to include the `--force` flag
+- `sail npm run dev`
+- Once `npm` is running, the Laravel welcome page should be visible. Simply register and you'll gain access to the dashboard!
