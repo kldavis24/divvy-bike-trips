@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use App\Models\Station;
-use App\Models\Trip;
 
 class StationSeeder extends Seeder
 {
@@ -16,22 +16,23 @@ class StationSeeder extends Seeder
     {
         Station::truncate();
 
-        $fromStations = Trip::all()
-            ->map(fn($trip) => [
-                'id' => $trip->from_station_id,
-                'name' => $trip->from_station_name,
-            ])->unique();
+        $stations = DB::table('trips')
+            ->select('from_station_id as id', 'from_station_name as name')
+            ->distinct()
+            ->union(
+                DB::table('trips')
+                    ->select('to_station_id as id', 'to_station_name as name')
+                    ->distinct()
+            )
+            ->get();
 
-        Trip::all()
-            ->map(fn($trip) => [
-                'id' => $trip->to_station_id,
-                'name' => $trip->to_station_name,
-            ])->unique()
-            ->merge($fromStations)
-            ->unique()
-            ->each(fn($station) => Station::create([
-                'id' => $station['id'],
-                'name' => $station['name'],
-            ]));
+        Station::insert(
+            $stations->map(fn($station) => [
+                'id'   => $station->id,
+                'name' => $station->name,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ])->all()
+        );
     }
 }

@@ -16,7 +16,7 @@ Divvy is an e-bike company in Chicago, and they make their bike rental trip info
  - Top 10 stations where a bike was rented, and returned to another station
  - The two stations which have the most rentals and returns between each other (with count)
 
-The included .zip file within the /database/seeders/csv directory is Q3 data from 2019, and will seed ~1.6 million records into the `trips` table once unpacked. If you'd like to download other data please visit the [Divvy trips s3 bucket download page](https://divvy-tripdata.s3.amazonaws.com/index.html). Just note that the headers for CSV you download **MUST** match what is included within the .zip file for the database seeders to function out of the box.
+The included .zip file within the `/database/seeders/csv` directory is Q3 data from 2019, and will seed ~1.6 million records into the `trips` table once unpacked. If you'd like to download other data please visit the [Divvy trips s3 bucket download page](https://divvy-tripdata.s3.amazonaws.com/index.html). Just note that the headers for CSV you download **MUST** match what is included within the .zip file for the database seeders to function out of the box.
 
 You may host this locally with artisan and MySQL, but it was developed with [Laravel Sail](https://laravel.com/docs/11.x/sail) using Docker. If you'd like to host it with the included container tools, just be sure you can use Sail and Docker tools (compose, desktop, etc.) locally.
 

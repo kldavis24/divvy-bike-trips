@@ -133,32 +133,19 @@ class Station extends Model
             now()->addHour(),
             function () {
                 $row = DB::table('trips')
-                    ->join('stations as s1', 's1.id', '=', 'trips.from_station_id')
-                    ->join('stations as s2', 's2.id', '=', 'trips.to_station_id')
-                    ->selectRaw(
-                        'LEAST(s1.id, s2.id) AS station_a,
-                        GREATEST(s1.id, s2.id) AS station_b,
-                        s1.name AS station_a_name,
-                        s2.name AS station_b_name,
-                        COUNT(*) AS connections'
-                    )
-                    ->whereColumn('trips.from_station_id', '!=', 'trips.to_station_id')
-                    ->groupBy(
-                        'station_a',
-                        'station_b',
-                        'station_a_name',
-                        'station_b_name'
-                    )
+                    ->selectRaw('
+                    LEAST(from_station_id, to_station_id) AS station_a,
+                    GREATEST(from_station_id, to_station_id) AS station_b,
+                    COUNT(*) AS connections
+                ')
+                    ->whereColumn('from_station_id', '!=', 'to_station_id')
+                    ->groupBy('station_a', 'station_b')
                     ->orderByDesc('connections')
                     ->limit(1)
                     ->first();
 
-                if (! $row) {
-                    return [];
-                }
-
-                return [
-                    'station_ids'   => [$row->station_a, $row->station_b],
+                return !$row ? [] : [
+                    'station_ids' => [$row->station_a, $row->station_b],
                     'connections' => (int) $row->connections,
                 ];
             }

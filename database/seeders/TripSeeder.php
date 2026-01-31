@@ -9,8 +9,6 @@ use RuntimeException;
 
 class TripSeeder extends Seeder
 {
-    private const BATCH_SIZE = 1000;
-
     /**
      * Run the database seeds.
      */
@@ -55,50 +53,5 @@ class TripSeeder extends Seeder
 
         DB::statement('SET UNIQUE_CHECKS=1');
         DB::statement('SET FOREIGN_KEY_CHECKS=1');
-
-        // DB::transaction(function () use ($path) {
-        //     // Optional: disable FK checks for speed
-        //     DB::statement('SET FOREIGN_KEY_CHECKS=0');
-
-        //     $handle = fopen($path, 'r');
-        //     $headers = fgetcsv($handle);
-
-        //     $batch = [];
-        //     $now = now();
-
-        //     while (($row = fgetcsv($handle)) !== false) {
-        //         $data = array_combine($headers, $row);
-
-        //         $batch[] = [
-        //             'id' => $data['trip_id'],
-        //             'start_time' => $data['start_time'],
-        //             'end_time' => $data['end_time'],
-        //             'bike_id' => $data['bikeid'],
-        //             'duration' => $data['tripduration'],
-        //             'from_station_id' => $data['from_station_id'],
-        //             'from_station_name' => $data['from_station_name'],
-        //             'to_station_id' => $data['to_station_id'],
-        //             'to_station_name' => $data['to_station_name'],
-        //             'user_type' => $data['usertype'],
-        //             'gender' => $data['gender'],
-        //             'birth_year' => $data['birthyear'],
-        //             'created_at'  => $now,
-        //             'updated_at'  => $now,
-        //         ];
-
-        //         if (count($batch) >= self::BATCH_SIZE) {
-        //             DB::table('trips')->insert($batch);
-        //             $batch = [];
-        //         }
-        //     }
-
-        //     if (! empty($batch)) {
-        //         DB::table('trips')->insert($batch);
-        //     }
-
-        //     fclose($handle);
-
-        //     DB::statement('SET FOREIGN_KEY_CHECKS=1');
-        // });
     }
 }
